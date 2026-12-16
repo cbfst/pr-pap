@@ -2,13 +2,13 @@
 
 [**<u>English</u>**](README.md) | [Русский](README.ru_RU.md) | [Español](README.es_ES.md) | [Deutsch](README.de_DE.md)
 
-### Privacy & Anonymity Patch v3.0.0 [16-DEC-2026]
+### Privacy & Anonymity Patch v3.1.0 [16-DEC-2026]
 
 [CHANGELOG — version history](CHANGELOG.md)
 
 Privacy & Anonymity Patch is a software package designed to enhance anonymity, prevent tracking and block forensic analysis of the portable 4G Wi-Fi router CBF Anon4G+ (GL-E750 / GL-E750V2, Mudi).
 
-CBF Anon4G+ router features with P&A Patch v3.0.0 [12.2026]:
+CBF Anon4G+ router features with P&A Patch v3.1.0 [12.2026]:
 
 🕵️ Smart Device Randomization — a new level of privacy. The router masquerades as a smartphone and randomizes data with each reboot:
 
@@ -29,7 +29,7 @@ Not only the hostname changes, as it was in Privacy & Anonymity Patch v2 (Huawei
 
 🛡️ Advanced Privacy & Security — a set of measures to enhance privacy and security on the network, working continuously:
 
-- TTL (Time To Live) is fixed at 64 (the standard for iOS and Android), allowing simulation of smartphone traffic to bypass provider restrictions.
+- TTL (Time To Live) defaults to 64 (the iOS and Android standard) and switches to 128, a custom value or off, simulating smartphone traffic to bypass provider restrictions.
 - The GPS receiver and telemetry are disabled to reduce the amount of collected data and make location determination difficult.
 - Network connection logs are cleared on every reboot, removing information about all connected devices (MAC addresses, IP addresses, etc.).
 
@@ -39,7 +39,7 @@ Not only the hostname changes, as it was in Privacy & Anonymity Patch v2 (Huawei
 
 ## 📊 Compatibility
 
-The P&A Patch v3.0.0 package is compatible with firmware for GL-E750 and GL-E750V2 (Mudi) routers of the following versions: 4.3.8 (2023-09-19), 4.3.9 (2024-02-02), 4.3.12 (2024-04-10), 4.3.17 (2024-06-07), 4.3.18 (2024-08-23), 4.3.19 (2024-09-06), 4.3.26 (2025-04-08). Download them [HERE](https://dl.gl-inet.com/router/e750/stable).
+The P&A Patch v3.1.0 package is compatible with firmware for GL-E750 and GL-E750V2 (Mudi) routers of the following versions: 4.3.8 (2023-09-19), 4.3.9 (2024-02-02), 4.3.12 (2024-04-10), 4.3.17 (2024-06-07), 4.3.18 (2024-08-23), 4.3.19 (2024-09-06), 4.3.26 (2025-04-08). Download them [HERE](https://dl.gl-inet.com/router/e750/stable).
 
 Versions 4.3.19 and 4.3.26 support eSIM on GL-E750V2 via a physical [eSIM adapter](https://store-eu.gl-inet.com/products/esim-experience-seamless-connectivity-with-gl-inet-esim).
 
@@ -75,13 +75,13 @@ A ready-made automation package is available for Windows. Download the official 
 **Android [(Termux)](https://play.google.com/store/apps/details?id=com.termux) / Linux (Terminal) / macOS (Terminal):**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/cbfst/pr-pap/main/setup.sh | tr -d '\r' > /tmp/.pap && [ -s /tmp/.pap ] && sh /tmp/.pap
+(curl -fsSL https://raw.githubusercontent.com/cbfst/pr-pap/main/setup.sh 2>/dev/null || curl -fsSL https://codeberg.org/cbfst/pr-pap/raw/branch/main/setup.sh) | tr -d '\r' > "$HOME/.pap" && [ -s "$HOME/.pap" ] && sh "$HOME/.pap"
 ```
 
 **iOS [(iSH App)](https://apps.apple.com/us/app/ish-shell/id1436902243):**
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/cbfst/pr-pap/main/setup.sh | tr -d '\r' > /tmp/.pap && [ -s /tmp/.pap ] && sh /tmp/.pap
+(wget -qO- https://raw.githubusercontent.com/cbfst/pr-pap/main/setup.sh 2>/dev/null || wget -qO- https://codeberg.org/cbfst/pr-pap/raw/branch/main/setup.sh) | tr -d '\r' > "$HOME/.pap" && [ -s "$HOME/.pap" ] && sh "$HOME/.pap"
 ```
 
 ---
@@ -90,34 +90,22 @@ wget -qO- https://raw.githubusercontent.com/cbfst/pr-pap/main/setup.sh | tr -d '
 
 After installation the `pap` command is available (open the menu over SSH):
 
-```text
-======================================================================
-CyberFantomo Security Technologies :: Privacy & Anonymity Patch
-Version: 3.0.0 [16-DEC-2026] | GL-E750V2 / Mudi
-Web: cbf.st | codeberg.org/cbfst/pr-pap | github.com/cbfst/pr-pap
-======================================================================
+<p align="center">
+  <img src="docs/menu-main-en.png" width="49%" alt="pap main menu">
+  <img src="docs/menu-imei-en.png" width="49%" alt="IMEI management menu">
+</p>
 
-[✓] Randomization enabled
-[✓] The router's unique IDs change on every reboot
-
-[1] Disable Privacy & Anonymity..... [enabled]
-[2] Language........................... [EN]
-[3] Router IDs
-[4] IMEI management
-[5] Update
-[6] Status
-[7] Remove
-
----------------------
-[r] Reboot | [0] Exit
----------------------
-```
+Every submenu has the same bottom row: `[r] Reboot | [esc] Back | [0] Exit`. `esc` returns to the main menu, `0` quits. `INFO:` always comes last, after the key row.
 
 The Update item checks the depersonalized license fingerprint and the repository version, and reinstalls in one step.
 
 The factory IMEI is optional and set with `pap --set-factory-imei <15 digits>`.
 
-IMEI submenu: a new number now, a new one every boot, or a manual number, which is kept until the mode changes.
+IMEI submenu: the mode is shown in the header — changes on every boot or fixed. `[1]` changes the number once and leaves the mode alone, `[3]` pins the current number without changing it, manual entry and restoring the before-install number are separate items. Turning P&A off pins the number.
+
+The IDs table has an optional third column with the previous values, toggled with `[p]` on the same screen.
+
+TTL submenu: 64, 128, another value, or off — the rule is IPv4 only and is removed together with P&A.
 
 ---
 
@@ -126,7 +114,7 @@ IMEI submenu: a new number now, a new one every boot, or a manual number, which 
 Log into the router over SSH, then paste this command:
 
 ```bash
-wget -O /tmp/.pap https://raw.githubusercontent.com/cbfst/pr-pap/main/encrypted_installer.txt && tr -d '\r' < /tmp/.pap > /tmp/.p2 && mv -f /tmp/.p2 /tmp/.pap && ash /tmp/.pap
+cd /tmp && for f in decrypt_installer.sh encrypted_installer.txt; do wget -qO $f https://raw.githubusercontent.com/cbfst/pr-pap/main/$f || wget -qO $f https://codeberg.org/cbfst/pr-pap/raw/branch/main/$f; done && chmod +x decrypt_installer.sh && ash decrypt_installer.sh
 ```
 
 Flags: `--lang=en|ru|es|de`, `--reinstall`, `--no-reboot`.
@@ -147,7 +135,7 @@ If P&A Patch is already installed, the installer stops before any update. Use `-
 4. Attempts to crack, decrypt or distribute the decrypted installer constitute copyright infringement.
 5. Modification of installed components is permitted at the user's own risk and voids eligibility for technical support.
 6. Activation process
-   - To receive the password, pay for the subscription through technical support and send your router's factory MAC address.
+   - To receive the access key, pay for the subscription through technical support and send your router's factory MAC address.
    - The MAC address is needed to register the router in the lifetime subscription database.
    - The MAC address is converted into a one-way cryptographic fingerprint (HMAC-SHA256 with a private key). Only the fingerprint is stored, the address itself never enters the database.
    - After installing Privacy & Anonymity Patch the device MAC address changes.
@@ -175,8 +163,8 @@ If P&A Patch is already installed, the installer stops before any update. Use `-
 If you don't understand how to get a subscription to P&A Patch, follow these simple steps:
 
 1. What is a subscription?
-   - A subscription gives you access to a special password and adds your router to our trusted devices database. (This is needed for installation or reinstallation.)
-   - The password is needed to decrypt the script and install P&A Patch on your router. (The subscription is valid for one router only — a new subscription is required for the second.)
+   - A subscription gives you an access key and adds your router to our trusted devices database. (This is needed for installation or reinstallation.)
+   - The access key is needed to decrypt the script and install P&A Patch on your router. (The subscription is valid for one router only — a new subscription is required for the second.)
 
 2. What should I do?
    - Contact technical support and pay for the subscription.
@@ -187,11 +175,11 @@ If you don't understand how to get a subscription to P&A Patch, follow these sim
    - Here is a [link to instructions](https://cyberfantomo.org/anon4g_getmac_en).
 
 4. What happens next?
-   - After you pay for the subscription and the MAC address is verified, we will send you a password to decrypt the script.
-   - It is the same password for accessing the installation and the full functionality of P&A Patch.
+   - After you pay for the subscription and the MAC address is verified, we will send you an access key to decrypt the script.
+   - It is the same access key for the installation and the full functionality of P&A Patch.
 
-5. If I reset my router to factory settings, will I be prompted for a password again?
-   - No, your router remains in the trusted devices list forever, and you can install P&A Patch without requesting a password again.
+5. If I reset my router to factory settings, will I be prompted for an access key again?
+   - No, your router remains in the trusted devices list forever, and you can install P&A Patch without requesting an access key again.
 
 ## If you still don't understand anything, you don't need to — close this page. 😎
 
@@ -199,9 +187,9 @@ If you don't understand how to get a subscription to P&A Patch, follow these sim
 
 ## 📜 License
 
-The installer scripts are distributed under the MIT license. The binary package is distributed under its own BSD-3-Clause license, with all copyright notices of the original project preserved.
+The installer scripts and launchers are distributed under the Open Box License 1.0 (`Open-Box-1.0`). The binary package is distributed under its own BSD-3-Clause license, with all copyright notices of the original project preserved.
 
-The full MIT license text is available in the [LICENSE](LICENSE) file. Third-party license texts are available in the [LICENSES](LICENSES) directory and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The full license text is available in the [LICENSE](LICENSE) file, canonical copy at https://cbf.st/obl-1.0. Third-party license texts are in the [LICENSES](LICENSES) directory, the component list is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## ⚠️ Disclaimer
 

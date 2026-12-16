@@ -1,21 +1,177 @@
-MIT License
+# Open Box License
+Version 1.0 (`Open-Box-1.0`) — open code, closed delivery  
+https://cbf.st/obl
+SPDX-License-Identifier: LicenseRef-Open-Box-1.0
 
-Copyright (c) 2026 CyberFantomo Security Technologies
+Copyright (c) 2026 CyberFantomo Security Technologies  
+Contact: shop@cyberfantomo.org  
+Address: Office No. 19, 1st Floor, Abis 1, Abis Centre, Abis Road, Providence Industrial Estate,
+P.O. Box 326, Victoria, Mahé, Seychelles
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## 1. Software Components and Authorization
+Depending on the specific product, the software (**Software**) of the
+**Copyright Holder** named above includes any or all of the following:
+- **Launchers** — open helper scripts used to fetch or launch the Software,
+  where provided.
+- **Installer** — an encrypted or access-controlled delivery package unlocked
+  with a secret code or token (**Access Key**).
+- **Open Files** — human-readable scripts, source code, and configuration files
+  written to the target system, excluding third-party components.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+**Authorization** means a confirmed right to use the Software (under a
+fixed-term subscription or perpetually) obtained from the Copyright Holder or
+an authorized partner, including via a one-way cryptographic device
+fingerprint. Unless stated otherwise at purchase, an Authorization covers one
+(1) device and is perpetual for the version received. Any "lifetime"
+designation means updates and support provided while the product is actively
+developed by the Copyright Holder and while the target device, its stock
+firmware, or its underlying platform remains technically viable.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE. 
+## 2. License Grant
+Subject to a valid Authorization and compliance with this License, the
+Copyright Holder grants you a worldwide, non-exclusive, non-transferable
+license, except as provided in Section 3, within the scope and term of your
+Authorization to:
+- Copy and run unmodified Launchers freely.
+- Use the Installer and Access Key solely to deploy and update the Software on
+  your authorized device.
+- Run, read, study, and modify the Open Files on your authorized device for
+  personal or internal business use.
+
+## 3. Restrictions, Partners, and Device Transfer
+Without separate permission from the Copyright Holder (including authorized
+partner status), you must not:
+- Sell, publish, share, or redistribute the Installer, Access Key, or Open
+  Files, whether original or modified.
+- Bypass encryption, Access Key checks, or device binding.
+- Remove copyright or license notices.
+
+If an Authorization is permanently bound to a physical device, when selling or
+gifting that device you may leave the installed Software on it and privately
+share the Access Key with the new owner solely to update or reinstall the
+Software on that device. Public disclosure of the Access Key is prohibited,
+your own right to use the Software ends upon transfer, and the new owner is
+bound by this License.
+
+## 4. Independent Security Audit
+You, or an independent specialist engaged by you, may audit the Open Files and
+publish good-faith security and privacy reports. Such publications must not
+disclose any Access Key, the Installer, or copies of the Open Files.
+
+Send the report to the contact address above at least thirty (30) days before
+publishing it, so that confirmed issues can be fixed first. The Copyright Holder
+may ask once for a further thirty (30) days. You stay free to publish after that
+period or extension, whatever the findings.
+
+Access to the unencrypted Installer is granted only by separate agreement. The
+Copyright Holder may refuse such a request without giving reasons.
+
+## 5. Third-Party Components
+Where the Software includes third-party components, whether open-source
+packages or proprietary binary drivers and modules, those components are
+governed by their own licenses set out in the accompanying notices. This
+License does not restrict or replace those terms.
+
+## 6. Updates, Modifications, Verification, and Telemetry
+Updates and support are provided according to your Authorization and only for
+unmodified Software. Local modifications are made at your own risk and suspend
+support until the original version is restored.
+
+The Software does not collect or transmit telemetry, analytics, or personal
+data. Where the Software verifies Authorization, it transmits only a one-way
+cryptographic fingerprint and the minimum data needed for that check, never raw
+hardware identifiers and no record of your activity. Any diagnostic reporting
+is disabled unless you explicitly enable it.
+
+If you lose the Access Key, write to the contact address above. Confirm the
+device, and the key will be sent or reissued.
+
+## 7. Disclaimer of Warranty and Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT EXPRESS OR IMPLIED WARRANTIES TO THE
+MAXIMUM EXTENT PERMITTED BY LAW. THE COPYRIGHT HOLDER IS NOT LIABLE FOR
+INDIRECT DAMAGES, LOST PROFITS, OR LOSS OF DATA, AND IN TOTAL IS LIABLE FOR NO
+MORE THAN THE FEES PAID FOR YOUR AUTHORIZATION IN THE TWELVE (12) MONTHS BEFORE
+THE CLAIM, OR, FOR A ONE-TIME PURCHASE, THE AMOUNT OF THAT PAYMENT.
+
+These limits do not apply to intent, gross negligence, injury to life, body, or
+health, or any other liability the law does not allow to be limited. Where the
+Copyright Holder is at fault for breaching an obligation essential to the
+purpose of this License, liability is limited to the damage typically
+foreseeable for software of this kind.
+
+## 8. Acceptance and General Terms
+By unlocking, installing, running the Software, or buying an Authorization, you
+accept this License.
+
+Buying an Authorization is also subject to any applicable Terms of Sale published
+where the Software is offered. Where both apply, those Terms govern payment,
+delivery, returns, and device warranty.
+
+A perpetual Authorization does not expire, and this License keeps running for
+the version you received. A fixed-term Authorization ends when its term ends,
+and this License ends with it. If you breach Section 3, this License ends
+thirty (30) days after the Copyright Holder notifies you, unless you cure the
+breach within that period and do not breach Section 3 again. Public disclosure
+counts as cured only if the Installer, the Access Key, and every disclosed
+copy are no longer publicly available at the end of those thirty (30) days. If
+you cannot cure public disclosure, this License ends immediately for the
+disclosed materials and all actions connected with them. Once this License
+ends, you must stop using the Software and must not apply or share the Access
+Key. Provisions on third-party components, warranty disclaimer, and limitation
+of liability survive termination.
+
+You may use this License for your own software. Keep the text as it stands,
+fill in the header fields, and the name `Open-Box-1.0` stays with it. If you
+need to change any term, the result is a different license. Rename it, drop the
+identifier `Open-Box-1.0` and the canonical address above, and do not state or
+imply endorsement by the Copyright Holder.
+
+Each version of the Software is licensed under the License version stated in
+its own notice. A new version does not change the terms for the version you
+already received, unless you expressly accept a new License version. The
+Copyright Holder may publish new versions of this License under distinct
+version numbers. This version continues to govern Authorizations already
+granted for the Software version you received.
+
+The Copyright Holder places no country-based restrictions of its own on who may
+obtain or use the Software. Where export control, sanctions, or import rules
+apply to you, complying with them is your responsibility. The Software may
+include cryptographic functionality whose use or import is restricted in some
+countries.
+
+This License is governed by the law of the Copyright Holder's country. Consumer
+rights that cannot be altered by contract stay in force.
+
+If any provision is unenforceable under local law, the remaining provisions stay
+in effect.
+
+---
+
+## APPENDIX: How to apply this License to your software
+*(This appendix is not part of the License.)*
+
+Copy the text above into a file named `LICENSE` in the root of your project and
+fill in the header fields:
+
+    Copyright (c) 2026 Your Name or Company
+    Contact: license@example.com
+    Address (optional): street, city, country
+
+Header fields are yours to fill. This does not affect the License terms or
+its name. Keep everything else unchanged, and keep the name. If you need
+different terms, Section 8 explains what to do.
+
+List third-party components and their licenses in `THIRD_PARTY_NOTICES.md` next
+to the `LICENSE` file, as required by Section 5.
+
+In source files, you may add:
+
+    SPDX-License-Identifier: LicenseRef-Open-Box-1.0
+
+In your README, state the license and link to both files:
+
+    Licensed under the Open Box License v1.0 — see LICENSE and
+    THIRD_PARTY_NOTICES.md. Canonical text: https://cbf.st/obl
+
+If you sell the Software, keep your commercial terms in a separate document,
+such as Terms of Sale, covering payment, refunds, delivery, and support.

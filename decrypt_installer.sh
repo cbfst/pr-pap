@@ -17,7 +17,7 @@ done
 ENCRYPTED_SCRIPT="${1:-encrypted_installer.txt}"
 [ -f "$ENCRYPTED_SCRIPT" ] || ENCRYPTED_SCRIPT="encrypted_installer.txt"
 
-printf '\033[1;32mПароль для расшифровки (ввод не отображается) / Decryption password (input hidden): \033[0m'
+printf '\033[1;32mКлюч доступа (ввод может не отображаться) / Access key (input may be hidden): \033[0m'
 # Ввод не показываем, если есть stty; иначе читаем как обычно.
 STTY_OFF=0
 if command -v stty >/dev/null 2>&1 && stty -echo 2>/dev/null; then
@@ -32,13 +32,17 @@ if openssl enc -aes-256-cbc -a -d -pbkdf2 -k "$encryption_password" < "$ENCRYPTE
     chmod +x "$OUT"
     [ "$FORCE" -eq 1 ] && EXTRA="$EXTRA --reinstall"
     [ "$REBOOT0" -eq 1 ] && EXTRA="$EXTRA --no-reboot"
-    sh "$OUT" --lang="${LANG_CODE:-en}" $EXTRA
+    if [ -n "$LANG_CODE" ]; then
+        sh "$OUT" --lang="$LANG_CODE" $EXTRA
+    else
+        sh "$OUT" $EXTRA
+    fi
     rc=$?
     rm -f "$OUT"
     exit $rc
 fi
-printf '\033[1;31mОшибка расшифровки. Проверьте пароль.\033[0m\n'
-printf '\033[1;31mDecryption failed. Check the password.\033[0m\n'
+printf '\033[1;31mОшибка расшифровки. Проверьте ключ доступа.\033[0m\n'
+printf '\033[1;31mDecryption failed. Check the access key.\033[0m\n'
 rm -f "$OUT"
 exit 1
  
