@@ -71,9 +71,9 @@ esac
 if [ -n "$MODULE" ]; then DEVICE_LINE="$DEVICE_MODEL (Quectel $MODULE)"; else DEVICE_LINE="$DEVICE_MODEL"; fi
 
 [ -f /etc/pap_version ] && . /etc/pap_version 2>/dev/null
-VER="${version:-3.1.0}"
+VER="${version:-3.1.1}"
 MODE="${mode:-branded}"
-BUILD="${build:-16-DEC-2026}"
+BUILD="${build:-27-DEC-2026}"
 case "$BUILD" in
     20??-??-??)
         y="${BUILD%%-*}"; r="${BUILD#*-}"; m="${r%%-*}"; d="${r#*-}"

@@ -2,23 +2,21 @@
 
 All notable changes to Privacy & Anonymity Patch.
 
-## v3.1.0 [16-DEC-2026] — LATEST
+## v3.1.1 [27-DEC-2026] — LATEST
+- Dual-mirror updates: GitHub and Codeberg are both checked, the newest version wins and is installed from the mirror that has it.
+
+## v3.1.0 [16-DEC-2026]
 - Added an interactive menu (TUI) for SSH/terminal, opened with `pap`.
 - Built-in web terminal in the admin panel: no second login and password, the P&A Patch menu runs right in the browser.
 - The P&A Patch on/off switch is the first item, with the state shown on the same line.
-- Submenus start with a `Menu: …` title, so the current screen is always clear.
 - The IMEI mode is shown in the header and submenu; `[3]` pins the current number without changing it.
 - A one-time IMEI change (`[1] Change IMEI automatically (now and once)`) warns when the “every boot” mode is on and does not turn it off.
 - Turning P&A off pins the current IMEI.
 - Menu order: IMEI management before Router IDs.
 - Every submenu has a `[r] Reboot | [esc] Back | [0] Exit` row, so no trip back to the main menu is needed.
-- Commands are marked with a green `commands:` label, and `INFO:` always closes the screen after the key row.
-- Installation and update ask for an access key (ключ доступа) instead of a decryption password.
 - TTL fixation switch: 64, 128, any value or off, IPv4 only; removed with P&A.
 - The IMEI from before install is stored and can be restored from the IMEI submenu.
-- The IDs table shows the previous values in an optional third column, toggled with `[p]`.
 - Randomized addresses are applied once the network is up, so they change on every boot.
-- Router IDs are shown as a table of current and factory values, so a substitution is visible.
 - The factory IMEI is set with the CLI command `--set-factory-imei`.
 - IMEI management shows the current and factory number with three change modes: now, every boot, manual.
 - Manual IMEI entry: exactly 15 digits, remaining counter, checksum warning, confirmation, applied at once.

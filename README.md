@@ -2,13 +2,19 @@
 
 [**<u>English</u>**](README.md) | [Русский](README.ru_RU.md) | [Español](README.es_ES.md) | [Deutsch](README.de_DE.md)
 
-### Privacy & Anonymity Patch v3.1.0 [16-DEC-2026]
+> [!IMPORTANT]
+> **P&A Patch is paid software.** An access key is required for installation. The installer will not run without a valid license.
+
+**License:** paid, lifetime, one router. The access key is tied to the router's factory MAC address and is issued after payment. [Full terms and activation](#license-terms).
+
+
+### Privacy & Anonymity Patch v3.1.1 [27-DEC-2026]
 
 [CHANGELOG — version history](CHANGELOG.md)
 
 Privacy & Anonymity Patch is a software package designed to enhance anonymity, prevent tracking and block forensic analysis of the portable 4G Wi-Fi router CBF Anon4G+ (GL-E750 / GL-E750V2, Mudi).
 
-CBF Anon4G+ router features with P&A Patch v3.1.0 [12.2026]:
+CBF Anon4G+ router features with P&A Patch v3.1.1 [12.2026]:
 
 🕵️ Smart Device Randomization — a new level of privacy. The router masquerades as a smartphone and randomizes data with each reboot:
 
@@ -33,13 +39,36 @@ Not only the hostname changes, as it was in Privacy & Anonymity Patch v2 (Huawei
 - The GPS receiver and telemetry are disabled to reduce the amount of collected data and make location determination difficult.
 - Network connection logs are cleared on every reboot, removing information about all connected devices (MAC addresses, IP addresses, etc.).
 
-🌐 IronUpdate — unstoppable opkg updates on GL.iNet routers with poor connectivity and unreachable domains.
+🌐 [IronUpdate](https://codeberg.org/cbfst/pr-ironupdate) — unstoppable opkg updates on GL.iNet routers with poor connectivity and unreachable domains.
+
+---
+
+### Managing the patch after install
+
+After installation the `pap` command is available (open the menu over SSH):
+
+<p align="center">
+  <img src="docs/menu-main-en.png" width="49%" alt="pap main menu">
+  <img src="docs/menu-imei-en.png" width="49%" alt="IMEI management menu">
+</p>
+
+Every submenu has the same bottom row: `[r] Reboot | [esc] Back | [0] Exit`. `esc` returns to the main menu, `0` quits. `INFO:` always comes last, after the key row.
+
+The Update item checks the depersonalized license fingerprint and the repository version, and reinstalls in one step.
+
+The factory IMEI is optional and set with `pap --set-factory-imei <15 digits>`.
+
+IMEI submenu: the mode is shown in the header — changes on every boot or fixed. `[1]` changes the number once and leaves the mode alone, `[3]` pins the current number without changing it, manual entry and restoring the before-install number are separate items. Turning P&A off pins the number.
+
+The IDs table has an optional third column with the previous values, toggled with `[p]` on the same screen.
+
+TTL submenu: 64, 128, another value, or off — the rule is IPv4 only and is removed together with P&A.
 
 ---
 
 ## 📊 Compatibility
 
-The P&A Patch v3.1.0 package is compatible with firmware for GL-E750 and GL-E750V2 (Mudi) routers of the following versions: 4.3.8 (2023-09-19), 4.3.9 (2024-02-02), 4.3.12 (2024-04-10), 4.3.17 (2024-06-07), 4.3.18 (2024-08-23), 4.3.19 (2024-09-06), 4.3.26 (2025-04-08). Download them [HERE](https://dl.gl-inet.com/router/e750/stable).
+The P&A Patch v3.1.1 package is compatible with firmware for GL-E750 and GL-E750V2 (Mudi) routers of the following versions: 4.3.8 (2023-09-19), 4.3.9 (2024-02-02), 4.3.12 (2024-04-10), 4.3.17 (2024-06-07), 4.3.18 (2024-08-23), 4.3.19 (2024-09-06), 4.3.26 (2025-04-08). Download them [HERE](https://dl.gl-inet.com/router/e750/stable).
 
 Versions 4.3.19 and 4.3.26 support eSIM on GL-E750V2 via a physical [eSIM adapter](https://store-eu.gl-inet.com/products/esim-experience-seamless-connectivity-with-gl-inet-esim).
 
@@ -54,11 +83,29 @@ Versions 4.3.19 and 4.3.26 support eSIM on GL-E750V2 via a physical [eSIM adapte
 
 ---
 
-## ⁉️ [Frequently Asked Questions (English)](https://cyberfantomo.org/faq_anon4g_en) | [Часто задаваемые вопросы (Русский)](https://cyberfantomo.org/faq_anon4g_ru)
+## ⁉️ [Frequently Asked Questions](https://docs.cbf.st/anon4g-faq/)
+
+---
+
+## 🔑 How to get access
+
+P&A Patch cannot be installed without an access key. The order is:
+
+1. **Pay for the subscription** — lifetime, one router.
+2. **Send the router's factory MAC address** to support.
+3. **Receive the access key** — it is tied to your router.
+4. **Install the patch** using the instructions below and enter the key.
+
+**Buy / get a key:** shop@cyberfantomo.org, Telegram [@shop_cyberfantomo](https://t.me/shop_cyberfantomo). Details — in [Terms and activation](#license-terms).
+
+**Already have a key?** → [Go to installation](#-quick-start).
 
 ---
 
 ## 🚀 Quick Start
+
+> [!WARNING]
+> **Get the access key first.** The commands below will not work without a valid license. If you do not have a key yet — [how to get access](#-how-to-get-access).
 
 Choose one of the two installation methods. **Method 1** is recommended — it is fully automatic and requires no manual connection to the router console.
 
@@ -86,29 +133,6 @@ A ready-made automation package is available for Windows. Download the official 
 
 ---
 
-### Managing the patch after install
-
-After installation the `pap` command is available (open the menu over SSH):
-
-<p align="center">
-  <img src="docs/menu-main-en.png" width="49%" alt="pap main menu">
-  <img src="docs/menu-imei-en.png" width="49%" alt="IMEI management menu">
-</p>
-
-Every submenu has the same bottom row: `[r] Reboot | [esc] Back | [0] Exit`. `esc` returns to the main menu, `0` quits. `INFO:` always comes last, after the key row.
-
-The Update item checks the depersonalized license fingerprint and the repository version, and reinstalls in one step.
-
-The factory IMEI is optional and set with `pap --set-factory-imei <15 digits>`.
-
-IMEI submenu: the mode is shown in the header — changes on every boot or fixed. `[1]` changes the number once and leaves the mode alone, `[3]` pins the current number without changing it, manual entry and restoring the before-install number are separate items. Turning P&A off pins the number.
-
-The IDs table has an optional third column with the previous values, toggled with `[p]` on the same screen.
-
-TTL submenu: 64, 128, another value, or off — the rule is IPv4 only and is removed together with P&A.
-
----
-
 ### Method 2: Direct Installation via SSH on the Router
 
 Log into the router over SSH, then paste this command:
@@ -127,6 +151,7 @@ If P&A Patch is already installed, the installer stops before any update. Use `-
 
 ---
 
+<a id="license-terms"></a>
 ## 📄 Terms, acquisition and activation of P&A Patch
 
 1. Support is provided only to holders of an active subscription.

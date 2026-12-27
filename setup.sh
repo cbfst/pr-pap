@@ -3,7 +3,7 @@
 #  Privacy & Anonymity Patch — one-click launcher (Termux / Linux / macOS / iSH)
 #  www.cbf.st | github.com/cbfst/pr-pap
 # ==============================================================================
-#  v3.1.0 [16-DEC-2026]
+#  v3.1.1 [27-DEC-2026]
 ROUTER_IP="192.168.8.1"
 REPOS="${REPOS:-https://raw.githubusercontent.com/cbfst/pr-pap/main https://codeberg.org/cbfst/pr-pap/raw/branch/main}"
 PASS_ARGS=""

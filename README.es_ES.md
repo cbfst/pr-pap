@@ -2,13 +2,19 @@
 
 [English](README.md) | [Русский](README.ru_RU.md) | [**<u>Español</u>**](README.es_ES.md) | [Deutsch](README.de_DE.md)
 
-### Privacy & Anonymity Patch v3.1.0 [16-DEC-2026]
+> [!IMPORTANT]
+> **P&A Patch es un producto de pago.** Para instalarlo se necesita una clave de acceso. Sin una licencia válida, el instalador no se ejecutará.
+
+**Licencia:** de pago, lifetime, un router. La clave de acceso está vinculada a la dirección MAC de fábrica del router y se entrega tras el pago. [Condiciones y activación](#license-terms).
+
+
+### Privacy & Anonymity Patch v3.1.1 [27-DEC-2026]
 
 [CHANGELOG — historial de versiones](CHANGELOG.md)
 
 Privacy & Anonymity Patch es un paquete de software diseñado para aumentar el anonimato, dificultar el seguimiento y bloquear el análisis forense del router 4G Wi‑Fi portátil CBF Anon4G+ (GL‑E750 / GL‑E750V2, Mudi).
 
-Funciones del router CBF Anon4G+ con P&A Patch v3.1.0 [12.2026]:
+Funciones del router CBF Anon4G+ con P&A Patch v3.1.1 [12.2026]:
 
 🕵️ Smart Device Randomization — un nuevo nivel de privacidad. El router se hace pasar por un teléfono y aleatoriza los datos en cada reinicio:
 
@@ -33,13 +39,36 @@ Ya no cambia solo el nombre de host, como en Privacy & Anonymity Patch v2 (Huawe
 - El receptor GPS y la telemetría están desactivados para reducir los datos recogidos y dificultar la geolocalización.
 - Los registros de conexiones de red se borran en cada reinicio, eliminando información sobre todos los dispositivos conectados (MAC, IP, etc.).
 
-🌐 IronUpdate — actualizaciones unstoppable de opkg en routers GL.iNet con mala conectividad y dominios inaccesibles.
+🌐 [IronUpdate](https://codeberg.org/cbfst/pr-ironupdate) — actualizaciones unstoppable de opkg en routers GL.iNet con mala conectividad y dominios inaccesibles.
+
+---
+
+### Gestión después de la instalación
+
+Tras la instalación está disponible el comando `pap` (menú por SSH):
+
+<p align="center">
+  <img src="docs/menu-main-es.png" width="49%" alt="Menú principal de pap">
+  <img src="docs/menu-imei-es.png" width="49%" alt="Menú de gestión de IMEI">
+</p>
+
+Cada submenú tiene la misma fila inferior: `[r] Reiniciar | [esc] Atrás | [0] Salir`. `esc` vuelve al menú principal, `0` sale. `INFO:` siempre va al final, después de la fila de teclas.
+
+El elemento Actualización comprueba la huella anonimizada de la licencia y la versión del repositorio, y reinstala en un paso.
+
+El IMEI de fábrica es opcional y se define con `pap --set-factory-imei <15 dígitos>`.
+
+Submenú IMEI: el modo se ve en la cabecera — cambia en cada reinicio o fijo. `[1]` cambia el número una vez y no toca el modo, `[3]` fija el número actual sin cambiarlo, la entrada manual y la restauración del número anterior son puntos aparte. Desactivar P&A fija el número.
+
+La tabla de IDs tiene una tercera columna opcional con los valores anteriores, se activa con `[p]` en la misma pantalla.
+
+Submenú TTL: 64, 128, otro valor o desactivado — la regla es solo para IPv4 y se retira junto con P&A.
 
 ---
 
 ## 📊 Compatibilidad
 
-El paquete P&A Patch v3.1.0 es compatible con el firmware de los routers GL-E750 y GL-E750V2 (Mudi) de las siguientes versiones: 4.3.8 (2023-09-19), 4.3.9 (2024-02-02), 4.3.12 (2024-04-10), 4.3.17 (2024-06-07), 4.3.18 (2024-08-23), 4.3.19 (2024-09-06), 4.3.26 (2025-04-08). Descárguelo [AQUÍ](https://dl.gl-inet.com/router/e750/stable).
+El paquete P&A Patch v3.1.1 es compatible con el firmware de los routers GL-E750 y GL-E750V2 (Mudi) de las siguientes versiones: 4.3.8 (2023-09-19), 4.3.9 (2024-02-02), 4.3.12 (2024-04-10), 4.3.17 (2024-06-07), 4.3.18 (2024-08-23), 4.3.19 (2024-09-06), 4.3.26 (2025-04-08). Descárguelo [AQUÍ](https://dl.gl-inet.com/router/e750/stable).
 
 Las versiones 4.3.19 y 4.3.26 admiten eSIM en GL-E750V2 mediante un [adaptador eSIM](https://store-eu.gl-inet.com/products/esim-experience-seamless-connectivity-with-gl-inet-esim) físico.
 
@@ -54,11 +83,29 @@ Las versiones 4.3.19 y 4.3.26 admiten eSIM en GL-E750V2 mediante un [adaptador e
 
 ---
 
-## ⁉️ [Preguntas frecuentes (Español)](https://cyberfantomo.org/faq_anon4g_en) | [Часто задаваемые вопросы (Русский)](https://cyberfantomo.org/faq_anon4g_ru)
+## ⁉️ [Preguntas frecuentes](https://docs.cbf.st/es/anon4g-faq/)
+
+---
+
+## 🔑 Cómo obtener acceso
+
+P&A Patch no se instala sin una clave de acceso. Orden:
+
+1. **Pagar la suscripción** — lifetime, un router.
+2. **Enviar la dirección MAC de fábrica** del router al soporte.
+3. **Recibir la clave de acceso** — está vinculada a su router.
+4. **Instalar el parche** según las instrucciones de abajo e introducir la clave.
+
+**Comprar / obtener clave:** shop@cyberfantomo.org, Telegram [@shop_cyberfantomo](https://t.me/shop_cyberfantomo). Detalles — en [«Términos, obtención y activación»](#license-terms).
+
+**¿Ya tiene una clave?** → [Ir a la instalación](#-inicio-rápido).
 
 ---
 
 ## 🚀 Inicio rápido
+
+> [!WARNING]
+> **Obtenga primero la clave de acceso.** Los comandos de abajo no funcionarán sin una licencia válida. Si aún no tiene clave — [cómo obtener acceso](#-cómo-obtener-acceso).
 
 Elija uno de los dos métodos. Se recomienda el **Método 1**: es totalmente automático y no requiere conexión manual a la consola del router.
 
@@ -86,29 +133,6 @@ Para Windows hay un paquete de automatización listo. Descargue el script bat of
 
 ---
 
-### Gestión después de la instalación
-
-Tras la instalación está disponible el comando `pap` (menú por SSH):
-
-<p align="center">
-  <img src="docs/menu-main-es.png" width="49%" alt="Menú principal de pap">
-  <img src="docs/menu-imei-es.png" width="49%" alt="Menú de gestión de IMEI">
-</p>
-
-Cada submenú tiene la misma fila inferior: `[r] Reiniciar | [esc] Atrás | [0] Salir`. `esc` vuelve al menú principal, `0` sale. `INFO:` siempre va al final, después de la fila de teclas.
-
-El elemento Actualización comprueba la huella anonimizada de la licencia y la versión del repositorio, y reinstala en un paso.
-
-El IMEI de fábrica es opcional y se define con `pap --set-factory-imei <15 dígitos>`.
-
-Submenú IMEI: el modo se ve en la cabecera — cambia en cada reinicio o fijo. `[1]` cambia el número una vez y no toca el modo, `[3]` fija el número actual sin cambiarlo, la entrada manual y la restauración del número anterior son puntos aparte. Desactivar P&A fija el número.
-
-La tabla de IDs tiene una tercera columna opcional con los valores anteriores, se activa con `[p]` en la misma pantalla.
-
-Submenú TTL: 64, 128, otro valor o desactivado — la regla es solo para IPv4 y se retira junto con P&A.
-
----
-
 ### Método 2: Instalación directa por SSH en el router
 
 Inicie sesión en el router por SSH y pegue este comando:
@@ -127,6 +151,7 @@ Si P&A Patch ya está instalado, el instalador se detiene antes de cualquier act
 
 ---
 
+<a id="license-terms"></a>
 ## 📄 Términos, obtención y activación de P&A Patch
 
 1. El soporte se presta únicamente a los titulares de una suscripción activa.

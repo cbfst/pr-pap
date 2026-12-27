@@ -4,7 +4,7 @@ color 0A
 title "P&A Patch Installer"
 set "ROUTER_IP=192.168.8.1"
 set "REPOS=https://raw.githubusercontent.com/cbfst/pr-pap/main https://codeberg.org/cbfst/pr-pap/raw/branch/main"
-echo  Version: 3.1.0 ^| P^&A Patch by CBF.ST
+echo  Version: 3.1.1 ^| P^&A Patch by CBF.ST
 set "L=en"
 set "C="
 
